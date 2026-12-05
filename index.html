@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lightweight employee workspace intended to be free for small businesses, charities, and schools. Explore the demo and engineering notes.">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Lightweight Employee Web App · TeamDesk Starter</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./showcase.css">
+</head>
+<body class="showcase">
+  <header class="showcase-nav">
+    <a class="showcase-brand" href="./"><span class="brand-mark" aria-hidden="true"></span> TeamDesk Starter</a>
+    <nav aria-label="Project"><a href="#engineering">Engineering</a><a href="https://github.com/kevinkeung557-stack/lightweight-employee-web-app">Source</a></nav>
+  </header>
+  <main class="showcase-main">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Employee workspace starter</p>
+        <h1>Give a small team<br class="desktop-break"> a home for work.</h1>
+        <p class="intro-copy">A lightweight staff portal we plan to make freely available to small businesses, charities, and schools. Give your team one place for announcements, tasks, schedules, people, and inbox workflows.</p>
+        <div class="intro-actions"><a class="primary" href="./app.html">Open the app <span aria-hidden="true">↗</span></a><a class="secondary" href="./app.html#inbox">Try the inbox</a></div>
+      </div>
+      <a class="preview" href="./app.html" aria-label="Open the workspace shown in the preview">
+        <img width="1280" height="830" src="./preview.webp" alt="Juniper Workshop workspace showing tasks, announcements and today's meetings">
+      </a>
+    </section>
+
+    <section class="showcase-section" id="walkthrough">
+      <div class="section-copy"><h2>Try it in under a minute</h2><p>The app opens directly into a sample workspace. All messages and people are fictional.</p></div>
+      <div class="showcase-grid">
+        <article><h3>Open the inbox</h3><p>Pick “Spring review · agenda and notes” and read Maya’s original message.</p><a class="link" href="./app.html#inbox">Go to Inbox</a></article>
+        <article><h3>Write a quick reply</h3><p>Save a reply and see it appear below the original. Then find the same reply in Sent.</p><a class="link" href="./app.html#inbox">Try Quick Reply</a></article>
+        <article><h3>Switch to the team calendar</h3><p>Browse dates, add a meeting and reload. The demo keeps changes in your browser.</p><a class="link" href="./app.html#calendar">Open Calendar</a></article>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="intended-use">
+      <div class="section-copy"><h2>Built for teams with limited resources</h2><p>The same starter can present different staff routines through its configuration.</p></div>
+      <div class="showcase-grid">
+        <article><h3>Small businesses</h3><p>Share onboarding guides, daily tasks and team updates without a separate tool for every workflow.</p></article>
+        <article><h3>Charities</h3><p>Show volunteer briefings, coordinator contacts and a shared schedule for upcoming activities.</p></article>
+        <article><h3>Schools</h3><p>Provide a place for staff announcements, meeting dates and links to school procedures.</p></article>
+      </div>
+    </section>
+
+    <section class="showcase-section setup">
+      <div class="section-copy"><h2>Set it up for your team</h2><p>Edit <code>config.js</code> to set your brand, time zone, people, guides and sample data. Publish the files to any static web host.</p></div>
+      <pre aria-label="Example company configuration"><code>company: {
+  name: "Juniper Workshop",
+  accent: "#215744",
+  timeZone: "America/Chicago"
+}</code></pre>
+    </section>
+
+    <section class="showcase-section" id="engineering">
+      <div class="section-copy"><h2>What changed along the way</h2><p>The starter brings together lessons from earlier employee portals. These examples explain what broke, what changed and how each fix informed this build.</p></div>
+      <div class="case-list">
+        <details open><summary>01 · Preserve the original email on reply</summary><p>An earlier mail prototype put the quick reply into the received record. We moved replies into separate sent records linked to the source email. In this starter, the message body stays intact, and the same reply appears in the conversation and Sent.</p></details>
+        <details><summary>02 · Save a calendar date as a date</summary><p>Early schedules treated day offsets as saved event dates. That worked for sample events but moved user-created events when the calendar was reopened on another day. New meetings now store an explicit calendar date. Only the sample schedule uses relative days.</p></details>
+        <details><summary>03 · Test an installed app separately from a browser tab</summary><p>Earlier iPhone portals exposed layout bugs only after installation, including clipped bottom navigation and system effects over header text. The starter keeps the header in normal layout, reserves space for mobile navigation, and gives form controls a mobile-friendly input size.</p></details>
+        <details><summary>04 · Verify the cold offline entry</summary><p>Earlier builds cached some assets but still reopened to the wrong screen or lost images. This starter precaches the application shell, icons and configuration, scopes its cache to the deployment path and tests an offline reopen after visiting the app online.</p></details>
+        <details><summary>05 · Make releases verifiable</summary><p>Earlier deployments taught us to separate a successful upload from a usable site. We stage an explicit set of public files, inspect the rendered app in phone-size and desktop viewports, and compare the published files against the release.</p></details>
+        <details><summary>06 · Make the next company a configuration change</summary><p>Maintaining several workplace prototypes made hard-coded names, roles and sample datasets a recurring source of errors. The starter keeps the company, people, content and accent in one file and scopes browser state by company and employee.</p></details>
+      </div>
+      <div class="engineering-links"><a class="link" href="https://github.com/kevinkeung557-stack/lightweight-employee-web-app/blob/main/ENGINEERING.md">Read the engineering notes</a><a class="link" href="https://github.com/kevinkeung557-stack/lightweight-employee-web-app">Browse the project files</a></div>
+    </section>
+    <section class="showcase-section">
+      <div class="section-copy"><h2>What we would build with Grok</h2>
+        <p>Use Grok Build to extend configuration checks and cross-browser tests. Then prototype announcement summaries against fictional content, with a clear opt-in before connecting any company data.</p></div>
+    </section>
+    <footer class="showcase-footer"><span>TeamDesk Starter</span><span>Static front-end preview · Fictional workspace</span></footer>
+  </main>
+</body>
+</html>

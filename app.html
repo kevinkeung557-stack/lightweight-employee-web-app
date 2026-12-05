@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a2e">
+  <meta name="description" content="A configurable employee portal starter for small teams.">
+  <title>TeamDesk Starter</title>
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span><span><strong id="company-name"></strong><small>Employee workspace</small></span></a>
+      <nav id="desktop-nav" aria-label="Main"></nav>
+      <button class="account" data-action="profile"><span class="avatar" id="account-avatar"></span><span><strong id="account-name"></strong><small id="account-role"></small></span><span aria-hidden="true">›</span></button>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <a class="mobile-brand" href="#home"><span class="brand-mark" aria-hidden="true"></span><span id="mobile-company"></span></a>
+        <p id="breadcrumb" class="breadcrumb"></p>
+        <div class="top-actions">
+          <button class="search-trigger" data-action="search" aria-label="Search workspace"><span aria-hidden="true">⌕</span><span>Search anything</span><kbd>⌘ K</kbd></button>
+          <button class="top-avatar avatar" data-action="profile" aria-label="Your profile" id="top-avatar"></button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"></nav>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-header"><h2 id="dialog-title"></h2><button data-action="close" aria-label="Close">×</button></header>
+    <div id="dialog-content"></div>
+  </dialog>
+  <p id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
